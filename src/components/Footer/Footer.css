@@ -1,0 +1,55 @@
+/* src/components/Footer/Footer.css */
+.footer {
+  background: #333;
+  color: white;
+  padding: 3rem 2rem 1rem;
+  margin-top: auto;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+
+.sitemap-manual h4,
+.support-info h4 {
+  margin-bottom: 1rem;
+  color: #fff;
+}
+
+.sitemap-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.sitemap-column {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sitemap-column a {
+  color: #ccc;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.sitemap-column a:hover {
+  color: white;
+}
+
+.support-info p {
+  color: #ccc;
+  margin-bottom: 0.5rem;
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 2rem;
+  border-top: 1px solid #555;
+  color: #999;
+}

@@ -1,35 +1,41 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// src/App.tsx
+import React, { Suspense, lazy } from 'react';
+import { HelmetProvider } from 'react-helmet-async';
+import Header from './components/Header/Header';
+import MainContainer from './components/MainContainer/MainContainer';
+import Footer from './components/Footer/Footer';
+import { useSecurityHeaders } from './security/helmetConfig';
+import { useDeviceDetect } from './security/deviceDetect';
+import './App.css';
+
+const HomeBlock = lazy(() => import('./components/MainContainer/blocks/HomeBlock'));
+const DashboardBlock = lazy(() => import('./components/MainContainer/blocks/DashboardBlock'));
 
 function App() {
-  const [count, setCount] = useState(0)
+  useSecurityHeaders();
+  const { isMobile } = useDeviceDetect();
+
+  const isAuthenticated = !!localStorage.getItem('token');
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <HelmetProvider>
+      <div className="app-wrapper">
+        <div className="site-body">
+          <Header isMobile={isMobile} />
+          
+          <main className="main-content">
+            <MainContainer>
+              <Suspense fallback={<div className="loading">Загрузка...</div>}>
+                {isAuthenticated ? <DashboardBlock /> : <HomeBlock isMobile={isMobile} />}
+              </Suspense>
+            </MainContainer>
+          </main>
+        </div>
+
+        <Footer />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    </HelmetProvider>
+  );
 }
 
-export default App
+export default App;

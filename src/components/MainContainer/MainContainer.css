@@ -1,0 +1,10 @@
+/* src/components/MainContainer/MainContainer.css */
+.main-container {
+  padding-top: 80px; /* Для фиксированного хедера */
+  min-height: calc(100vh - 200px);
+}
+
+.content-wrapper {
+  max-width: 100%;
+  margin: 0 auto;
+}
